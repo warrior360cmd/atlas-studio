@@ -3,7 +3,7 @@
   --band:#163828;--on-band:#f3f7f2;--on-band-2:#cfe0d6;--band-line:#2f5a45;--accent-on-band:#e8b931;
   --fd:"Sofia Sans Condensed",system-ui,sans-serif;--fu:"Sofia Sans",system-ui,sans-serif;--fm:"Spline Sans Mono",monospace;
   --btn-bg:#163828;--btn-ink:#fff;--focus:#a8321f;--sel:#163828;--field-ink:#151a16;--sheet-ink:#151a16;--sheet-btn:#163828;--sheet-btn-ink:#fff;
-  --h1w:800;--h2w:760;--h1t:-.02em;--r:6px;--radius:6px;--nav-font:600 1rem/1.2 var(--fu);--btn-font:700 1.02rem/1 var(--fu)}
+  --h1w:600;--h2w:600;--h1t:-.02em;--r:6px;--radius:6px;--nav-font:600 1rem/1.2 var(--fu);--btn-font:600 1.02rem/1 var(--fu)}
 @font-face{font-family:"Sofia Sans Condensed";src:url("fonts/sofiasanscondensed.woff2") format("woff2");font-weight:100 1000;font-display:swap}
 @font-face{font-family:"Sofia Sans";src:url("fonts/sofiasans.woff2") format("woff2");font-weight:100 1000;font-display:swap}
 @font-face{font-family:"Spline Sans Mono";src:url("fonts/splinesansmono.woff2") format("woff2");font-weight:300 700;font-display:swap}

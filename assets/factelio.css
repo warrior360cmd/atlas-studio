@@ -3,7 +3,7 @@
   --band:#2e1f47;--on-band:#f6f3fb;--on-band-2:#d7cde8;--band-line:#4a3a66;--accent-on-band:#7ee0b5;
   --fd:"Mona Sans",system-ui,sans-serif;--fu:"Atkinson Next",system-ui,sans-serif;--fm:"Courier Prime",ui-monospace,monospace;
   --btn-bg:#2e1f47;--btn-ink:#fff;--focus:#6b35a8;--sel:#2e1f47;--field-ink:#17141f;--sheet-ink:#17141f;--sheet-btn:#2e1f47;--sheet-btn-ink:#fff;
-  --h1w:820;--h2w:760;--h1t:-.03em;--r:12px;--radius:12px;--nav-font:600 1rem/1.2 var(--fu);--btn-font:700 1rem/1 var(--fu)}
+  --h1w:600;--h2w:600;--h1t:-.03em;--r:12px;--radius:12px;--nav-font:600 1rem/1.2 var(--fu);--btn-font:600 1rem/1 var(--fu)}
 @font-face{font-family:"Mona Sans";src:url("fonts/monasans.woff2") format("woff2");font-weight:200 900;font-stretch:75% 125%;font-display:swap}
 @font-face{font-family:"Atkinson Next";src:url("fonts/atkinsonhyperlegiblenext.woff2") format("woff2");font-weight:200 800;font-display:swap}
 @font-face{font-family:"Courier Prime";src:url("fonts/courierprime.woff2") format("woff2");font-weight:400;font-display:swap}

@@ -3,5 +3,5 @@
   --band:#14213a;--on-band:#f4f6fa;--on-band-2:#c5cddc;--band-line:#33415d;--accent-on-band:#ff8e86;
   --fd:"Sofia C","Arial Narrow",sans-serif;--fu:"Sofia Sans",system-ui,sans-serif;--fm:"Courier Prime",monospace;
   --btn-bg:#14213a;--btn-ink:#fff;--focus:#d3261c;--sel:#14213a;--field-ink:#14213a;--sheet-ink:#14213a;--sheet-btn:#14213a;--sheet-btn-ink:#fff;
-  --h1w:800;--h2w:800;--r:6px;--radius:6px;--nav-font:600 .98rem/1.2 var(--fu);--btn-font:700 1rem/1 var(--fu)}
+  --h1w:600;--h2w:600;--r:6px;--radius:6px;--nav-font:600 .98rem/1.2 var(--fu);--btn-font:600 1rem/1 var(--fu)}
 .hero h1{max-width:12ch}

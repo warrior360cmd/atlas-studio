@@ -3,7 +3,7 @@
   --band:#4a1424;--on-band:#fbf4f1;--on-band-2:#e6ccd3;--band-line:#6e2a3d;--accent-on-band:#f2b84b;
   --fd:"Mona Sans",system-ui,sans-serif;--fu:"Mona Sans",system-ui,sans-serif;--fm:"Red Hat Mono",monospace;
   --btn-bg:#4a1424;--btn-ink:#fff;--focus:#a8501e;--sel:#4a1424;--field-ink:#1b1d22;--sheet-ink:#1b1d22;--sheet-btn:#4a1424;--sheet-btn-ink:#fff;
-  --h1w:760;--h2w:720;--h1t:-.035em;--r:10px;--radius:10px;--nav-font:600 .98rem/1.2 var(--fu);--btn-font:650 1rem/1 var(--fu)}
+  --h1w:600;--h2w:600;--h1t:-.035em;--r:10px;--radius:10px;--nav-font:600 .98rem/1.2 var(--fu);--btn-font:650 1rem/1 var(--fu)}
 @font-face{font-family:"Mona Sans";src:url("fonts/monasans.woff2") format("woff2");font-weight:200 900;font-stretch:75% 125%;font-display:swap}
 @font-face{font-family:"Red Hat Mono";src:url("fonts/redhatmono.woff2") format("woff2");font-weight:300 700;font-display:swap}
 .hero h1{font-stretch:112%}

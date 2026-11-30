@@ -3,31 +3,31 @@
   --fd:"Mona Sans",system-ui,sans-serif;--fu:"Mona Sans",system-ui,sans-serif;--fm:"Mona Sans",system-ui,sans-serif;
   --btn-bg:#111;--btn-ink:#fff;--focus:#2556c4;--sel:#111;--sheet-ink:#111;--sheet-btn:#111;--sheet-btn-ink:#fff;--nav-font:600 .98rem/1.2 var(--fu)}
 .house{padding:clamp(40px,5vw,72px) 0 clamp(36px,4vw,56px)}
-.house h1{font:800 clamp(2.4rem,5vw,4.6rem)/.98 var(--fd);font-stretch:112%;letter-spacing:-.03em;max-width:20ch}
+.house h1{font:600 clamp(2.4rem,5vw,4.6rem)/.98 var(--fd);font-stretch:112%;letter-spacing:-.03em;max-width:20ch}
 .house .lead{margin-top:24px;font-size:clamp(1.12rem,1.4vw,1.28rem);max-width:56ch;line-height:1.55;color:#333}
 .brands{list-style:none;padding:0;margin:0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr))}
 .brand{background:var(--c);color:#fff}
 .brand a{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,.8fr);gap:28px;min-height:380px;max-height:460px;padding:clamp(28px,4vw,56px);color:#fff;text-decoration:none;overflow:hidden}
 .brand .tx{display:flex;flex-direction:column;gap:14px}
 .brand .logo-w{height:30px;width:auto;align-self:flex-start}
-.brand .h{font:750 clamp(1.5rem,2.3vw,2.1rem)/1.08 var(--fd);letter-spacing:-.02em;margin-top:18px;max-width:16ch}
+.brand .h{font:600 clamp(1.5rem,2.3vw,2.1rem)/1.08 var(--fd);letter-spacing:-.02em;margin-top:18px;max-width:16ch}
 .brand .d{font-size:1rem;line-height:1.5;opacity:.92;max-width:34ch}
-.brand .go{margin-top:auto;font-weight:700;text-decoration:underline;text-underline-offset:.25em}
+.brand .go{margin-top:auto;font-weight:600;text-decoration:underline;text-underline-offset:.25em}
 .brand .doc{align-self:end;width:100%;height:auto;max-width:250px;justify-self:end;border-radius:3px;box-shadow:0 2px 4px rgba(0,0,0,.25),0 30px 50px -24px rgba(0,0,0,.6);transform:rotate(3deg) translateY(36px);transition:transform .6s cubic-bezier(.16,1,.3,1)}
 .brand a:hover .doc,.brand a:focus-visible .doc{transform:rotate(1deg) translateY(12px)}
-.colophon h2{font:800 clamp(1.8rem,3.2vw,2.6rem)/1.02 var(--fd);font-stretch:112%;letter-spacing:-.02em;margin-bottom:22px}
+.colophon h2{font:600 clamp(1.8rem,3.2vw,2.6rem)/1.02 var(--fd);font-stretch:112%;letter-spacing:-.02em;margin-bottom:22px}
 .std{list-style:none;padding:0}
 .std li{padding:15px 0;border-top:1px solid #111;font-size:1.1rem}
 .site-f{border-top:1px solid #111}
 @media (max-width:900px){.brands{grid-template-columns:1fr}}
 @media (max-width:560px){.brand a{grid-template-columns:1fr;min-height:0}.brand .doc{max-width:200px;justify-self:start;transform:rotate(2deg) translateY(20px)}}
-.hub-faq h2{font:800 clamp(1.8rem,3.2vw,2.6rem)/1.02 var(--fd);font-stretch:112%;letter-spacing:-.02em;margin-bottom:22px}
+.hub-faq h2{font:600 clamp(1.8rem,3.2vw,2.6rem)/1.02 var(--fd);font-stretch:112%;letter-spacing:-.02em;margin-bottom:22px}
 .hub-faq details{max-width:72ch}
 /* Hub v3 (22/11/2026): editorial ink hero + live pulse, seven-card grid. */
 .hx{background:#0d0d10;color:#f4f4f2;padding:clamp(48px,7vw,104px) 0 clamp(44px,6vw,88px);position:relative;overflow:hidden}
 .hx-g{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,.9fr);gap:clamp(32px,5vw,72px);align-items:center}
 .hx-eye{font:500 .95rem/1.3 var(--fu);color:#b9b9b4;margin-bottom:22px}
-.hx h1{font:820 clamp(2.5rem,5.4vw,4.6rem)/.98 var(--fd);letter-spacing:-.04em;font-stretch:108%;max-width:15ch;color:#fff}
+.hx h1{font:600 clamp(2.5rem,5.4vw,4.6rem)/.98 var(--fd);letter-spacing:-.04em;font-stretch:108%;max-width:15ch;color:#fff}
 .hx .lead{margin-top:22px;max-width:56ch;color:#d2d2cd;font-size:1.08rem;line-height:1.6}
 .hx .cta{margin-top:30px;display:flex;flex-wrap:wrap;gap:12px}.hx .btn{background:#fff;color:#0d0d10}.hx .btn.ghost{background:transparent;color:#fff;border:1.5px solid rgba(255,255,255,.45)}
 .hx .btn:focus-visible{outline:3px solid #8fb2ff;outline-offset:3px}
@@ -38,18 +38,18 @@
 .pulse ul{list-style:none;margin:0;padding:0;display:grid;gap:10px}
 .pulse a{display:grid;gap:4px;padding:16px 18px;border-radius:12px;background:rgba(255,255,255,.05);color:#fff;text-decoration:none;transition:background .2s,transform .2s}
 .pulse a:hover{background:rgba(255,255,255,.1);transform:translateY(-2px)}.pulse a:focus-visible{outline:3px solid #8fb2ff;outline-offset:2px}
-.pulse strong{font:800 clamp(2rem,3.4vw,2.8rem)/1 var(--fd);letter-spacing:-.03em;font-variant-numeric:tabular-nums}.pulse span{color:#e6e6e2;line-height:1.35}.pulse small{color:#a9a9a4;font-size:.82rem}
+.pulse strong{font:600 clamp(2rem,3.4vw,2.8rem)/1 var(--fd);letter-spacing:-.03em;font-variant-numeric:tabular-nums}.pulse span{color:#e6e6e2;line-height:1.35}.pulse small{color:#a9a9a4;font-size:.82rem}
 .svc-grid{list-style:none;display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,340px),1fr));gap:20px;padding-top:clamp(40px,5vw,72px);padding-bottom:clamp(24px,3vw,40px)}
 .svc{display:flex;flex-direction:column;border-radius:18px;overflow:hidden;background:var(--c);color:#fff;box-shadow:0 24px 48px -32px rgba(0,0,0,.55);transition:transform .25s cubic-bezier(.2,.8,.2,1),box-shadow .25s}
 .svc:hover{box-shadow:0 36px 64px -34px rgba(0,0,0,.6)}
 .svc-film{display:block;width:100%;height:auto;aspect-ratio:16/9;object-fit:cover;background:#fff}
 .svc-b{display:flex;flex-direction:column;gap:10px;padding:22px 22px 24px;flex:1}
 .svc .logo-w{height:26px;width:auto}
-.svc-h{font:760 1.32rem/1.2 var(--fd);letter-spacing:-.015em}.svc-h a{color:#fff;text-decoration:none}.svc-h a::after{content:"";position:absolute;inset:0}
+.svc-h{font:600 1.32rem/1.2 var(--fd);letter-spacing:-.015em}.svc-h a{color:#fff;text-decoration:none}.svc-h a::after{content:"";position:absolute;inset:0}
 .svc{position:relative}.svc-h a:focus-visible{outline:3px solid #fff;outline-offset:3px}
 .svc-d{color:rgba(255,255,255,.86);font-size:.98rem}
 .svc-p{margin-top:auto;display:flex;justify-content:space-between;align-items:baseline;gap:12px;padding-top:12px;border-top:1px solid rgba(255,255,255,.22);font-size:.95rem}
 .svc-p strong{font-size:1.05rem}
-.svc-tool{position:relative;z-index:1;align-self:flex-start;color:#fff;font-weight:700;text-underline-offset:4px}
+.svc-tool{position:relative;z-index:1;align-self:flex-start;color:#fff;font-weight:600;text-underline-offset:4px}
 @media (max-width:880px){.hx-g{grid-template-columns:1fr}}
 @media (prefers-reduced-motion:reduce){.live{animation:none}.svc,.pulse a{transition:none}.svc:hover,.pulse a:hover{transform:none}}
