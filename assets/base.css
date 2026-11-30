@@ -20,7 +20,7 @@ html{-webkit-text-size-adjust:100%;scroll-padding-top:24px;-webkit-tap-highlight
 a,button,summary,label{touch-action:manipulation}
 body{margin:0;background:var(--bg);color:var(--ink);font:400 1.0625rem/1.55 var(--fu);text-rendering:optimizeLegibility;-webkit-font-smoothing:antialiased;overflow-x:hidden;caret-color:var(--accent)}
 img,svg{display:block;max-width:100%}
-h1,h2,h3{margin:0;font-family:var(--fd);text-wrap:balance}
+h1,h2,h3{margin:0;font-family:var(--fd);font-weight:600;text-wrap:balance}
 p,ul,ol,dl,figure{margin:0}
 p{text-wrap:pretty}
 a{color:inherit;text-decoration-thickness:1px;text-underline-offset:.22em}
@@ -350,3 +350,15 @@ summary:focus-visible{outline:3px solid var(--focus,#2556c4);outline-offset:4px;
 @media (pointer:coarse){.site-f a,.svc-tool,.t-more a,.blk p>a[href$="guides/index.html"],.t-modes label,.t-opt{display:inline-flex;align-items:center;min-height:44px}}
 
 .guide-src{margin-top:2rem;padding-top:1.25rem;border-top:1px solid var(--line,rgba(0,0,0,.12))}.guide-src h2{font-size:1.05rem;margin:0 0 .5rem}.guide-src ul{margin:0 0 .75rem}.guide-src li a{display:inline-flex;align-items:center;min-height:44px}.guide-date{font-size:.9rem;color:var(--muted,inherit)}
+/* phone menu (30/11/2026): native <details>, shows the links the ≤640px header hides (selectors beat ".site-h nav a:not(.btn):not([hreflang])") */
+.m-nav{display:none}
+@media (max-width:640px){
+  .site-h .m-nav{display:block;position:relative;margin:0 0 0 8px;padding:0;border:0;flex:0 0 auto}
+  .site-h nav a.nav-cta{display:none}
+  .site-h .m-nav summary::after{content:none}
+  .site-h .m-nav summary{list-style:none;cursor:pointer;display:flex;align-items:center;min-height:44px;padding:0 14px;border:1px solid color-mix(in srgb,var(--ink,#111) 18%,transparent);border-radius:10px;font:600 .9rem/1 var(--fu)}
+  .site-h .m-nav summary::-webkit-details-marker{display:none}
+  .site-h nav.m-nav-p{position:absolute;right:0;top:calc(100% + 8px);z-index:40;display:grid;gap:2px;min-width:min(240px,80vw);padding:8px;border:1px solid color-mix(in srgb,var(--ink,#111) 10%,transparent);border-radius:14px;background:var(--paper,#fff);box-shadow:0 8px 24px rgba(0,0,0,.08)}
+  .site-h nav.m-nav-p a:not(.btn):not([hreflang]){display:flex;align-items:center;min-height:44px;padding:0 12px;border-radius:8px;color:var(--ink,#111);text-decoration:none;background:none;white-space:normal}
+  .site-h nav.m-nav-p a:not(.btn):not([hreflang]):hover,.site-h nav.m-nav-p a:not(.btn):not([hreflang]):focus-visible{background:color-mix(in srgb,var(--ink,#111) 6%,transparent)}
+}
