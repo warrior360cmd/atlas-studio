@@ -55,3 +55,11 @@
 @media (max-width:880px){.hx-g{grid-template-columns:1fr}}
 .svc:active .svc-film{opacity:.85}
 .svc:active{transform:scale(0.985);transition:transform .1s ease-out}
+/* Guide mobile — lisibilité, hiérarchie, rythme (ajout, variables existantes uniquement) */
+@media (max-width:640px){
+  .guide h2{font-size:clamp(1.4rem,3.5vw,1.7rem);line-height:1.15;margin:clamp(24px,6vw,40px) 0 8px}
+  .guide p,.guide li{line-height:1.75}
+  .guide p{margin-top:1.25em}
+  .guide .btn{min-height:44px;padding:10px 16px}
+  .guide{padding:0 12px}
+}
