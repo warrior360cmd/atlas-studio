@@ -14,7 +14,7 @@
 
 ## Guides (French)
 
-- [Comment choisir un prestataire B2B fiable](https://kaldevo.fr/guides/choisir-prestataire-b2b.html): Les critères pour choisir un prestataire B2B : exemples concrets, prix publiés, limites écrites, méthode de contrôle, conditions de correction et de remboursement.
+- [Choisir un prestataire B2B : les critères fiables](https://kaldevo.fr/guides/choisir-prestataire-b2b.html): Choisir un prestataire B2B : exemple complet, prix publiés, limites écrites, méthode de contrôle, conditions de correction et de remboursement.
 - [Prix fixe ou régie : comment choisir le bon modèle](https://kaldevo.fr/guides/prix-fixe-ou-regie.html): Prix fixe ou régie : différences, avantages, risques et cas d'usage pour choisir le bon modèle de facturation selon votre besoin.
 - [IA et relecture humaine : pourquoi les deux](https://kaldevo.fr/guides/ia-et-relecture-humaine.html): Ce que l'IA générative fait bien dans une prestation, ce qu'elle fait mal, et pourquoi une relecture humaine et des contrôles automatiques restent nécessaires.
 - [Rédiger un bon brief pour un prestataire](https://kaldevo.fr/guides/rediger-brief-prestataire.html): Les rubriques d'un brief clair pour une prestation : objectif, contexte, livrable attendu, contraintes, exemples, critères de réussite et calendrier.
