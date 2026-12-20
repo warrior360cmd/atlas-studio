@@ -33,7 +33,7 @@
 - [Confier des données à un prestataire : précautions](https://kaldevo.fr/guides/confidentialite-donnees-prestataire.html): Les précautions pour confier des données clients ou internes à un prestataire : minimisation, transmission sécurisée, accès, conservation et suppression.
 - [Petite entreprise : se lancer à l'international en anglais](https://kaldevo.fr/guides/petite-entreprise-international-anglais.html): Les chantiers concrets pour une petite entreprise française qui veut vendre à des clients anglophones : site, catalogue, prospection, documents et équipe.
 - [Calcul du taux de retour d'une prestation | Kaldevo](https://kaldevo.fr/guides/mesurer-retour-investissement-prestation.html): Calculez le taux de retour d'une prestation : formule, exemple et durée d'observation pour mesurer honnêtement son retour sur investissement.
-- [Pourquoi demander un exemple de livrable avant d'acheter](https://kaldevo.fr/guides/exemple-livrable-avant-achat.html): Un exemple complet de livrable en dit plus qu'une promesse : ce qu'il faut y regarder, comment le lire et ce qu'un prestataire qui refuse d'en montrer révèle.
+- [Exemple de livrable avant achat : quoi regarder](https://kaldevo.fr/guides/exemple-livrable-avant-achat.html): Exemple de livrable avant achat : ce qu'il faut y regarder, comment le lire et ce que révèle un prestataire qui refuse d'en montrer un.
 
 ## Policies
 
