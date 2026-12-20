@@ -25,11 +25,13 @@
 .hub-faq details{max-width:72ch}
 /* Hub v3 (22/11/2026): editorial ink hero + live pulse, seven-card grid. */
 .hx{background:#0d0d10;color:#f4f4f2;padding:clamp(48px,7vw,104px) 0 clamp(44px,6vw,88px);position:relative;overflow:hidden}
+@media (max-width:640px){.hx{padding:clamp(56px,8vw,96px) 0 clamp(48px,7vw,80px)}.hx-g{gap:32px}.hx h1{max-width:20ch}.hx-eye{margin-bottom:16px}.hx .lead{margin-top:18px;font-size:1.05rem}}
 .hx-g{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,.9fr);gap:clamp(32px,5vw,72px);align-items:center}
 .hx-eye{font:500 .95rem/1.3 var(--fu);color:#b9b9b4;margin-bottom:22px}
 .hx h1{font:600 clamp(2.5rem,5.4vw,4.6rem)/.98 var(--fd);letter-spacing:-.04em;font-stretch:108%;max-width:15ch;color:#fff}
 .hx .lead{margin-top:22px;max-width:56ch;color:#d2d2cd;font-size:1.08rem;line-height:1.6}
-.hx .cta{margin-top:30px;display:flex;flex-wrap:wrap;gap:12px}.hx .btn{background:#fff;color:#0d0d10;padding:14px 28px;border-radius:12px;font-weight:600;font-size:1rem;transition:transform .15s ease-out,box-shadow .15s;min-height:48px;display:inline-flex;align-items:center;justify-content:center}.hx .btn.ghost{background:transparent;color:#fff;border:1.5px solid rgba(255,255,255,.45);padding:13px 27px;border-radius:12px;font-weight:600;font-size:1rem;transition:transform .15s ease-out,background .15s,opacity .15s;min-height:48px;display:inline-flex;align-items:center;justify-content:center}
+.hx .cta{margin-top:30px;display:flex;flex-wrap:wrap;gap:12px}
+@media (max-width:640px){.hx .cta{flex-direction:column}.hx .btn,.hx .btn.ghost{width:100%;min-height:52px}}.hx .btn{background:#fff;color:#0d0d10;padding:14px 28px;border-radius:12px;font-weight:600;font-size:1rem;transition:transform .15s ease-out,box-shadow .15s;min-height:48px;display:inline-flex;align-items:center;justify-content:center}.hx .btn.ghost{background:transparent;color:#fff;border:1.5px solid rgba(255,255,255,.45);padding:13px 27px;border-radius:12px;font-weight:600;font-size:1rem;transition:transform .15s ease-out,background .15s,opacity .15s;min-height:48px;display:inline-flex;align-items:center;justify-content:center}
 .hx .btn:hover{transform:translateY(-2px);box-shadow:0 8px 20px rgba(0,0,0,.2)}
 .hx .btn.ghost:hover{background:rgba(255,255,255,.1)}
 .pulse{border:1px solid rgba(255,255,255,.14);border-radius:18px;background:rgba(255,255,255,.04);padding:24px}
@@ -41,10 +43,12 @@
 .pulse a:hover{background:rgba(255,255,255,.1);transform:translateY(-2px)}.pulse a:focus-visible{outline:3px solid #8fb2ff;outline-offset:2px}
 .pulse strong{font:600 clamp(2rem,3.4vw,2.8rem)/1 var(--fd);letter-spacing:-.03em;font-variant-numeric:tabular-nums}.pulse span{color:#e6e6e2;line-height:1.35}.pulse small{color:#a9a9a4;font-size:.82rem}
 .svc-grid{list-style:none;display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,340px),1fr));gap:20px;padding-top:clamp(40px,5vw,72px);padding-bottom:clamp(24px,3vw,40px)}
+@media (max-width:640px){.svc-grid{gap:16px;padding-top:clamp(56px,8vw,88px)}}
 .svc{display:flex;flex-direction:column;border-radius:18px;overflow:hidden;background:var(--c);color:#fff;box-shadow:0 24px 48px -32px rgba(0,0,0,.55);transition:transform .25s cubic-bezier(.2,.8,.2,1),box-shadow .25s;cursor:pointer}
 .svc:hover{box-shadow:0 36px 64px -34px rgba(0,0,0,.6);transform:translateY(-4px)}
 .svc-film{display:block;width:100%;height:auto;aspect-ratio:16/9;object-fit:cover;background:#fff;transition:opacity .2s}
 .svc-b{display:flex;flex-direction:column;gap:10px;padding:22px 22px 24px;flex:1;position:relative}
+@media (max-width:640px){.svc{padding:0}.svc-b{padding:18px 18px 20px}}
 .svc .logo-w{height:26px;width:auto}
 .svc-h{font:600 1.32rem/1.2 var(--fd);letter-spacing:-.015em;margin-bottom:4px}.svc-h a{color:#fff;text-decoration:none}.svc-h a::after{content:"";position:absolute;inset:0}
 .svc{position:relative}.svc-h a:focus-visible{outline:3px solid #fff;outline-offset:3px}
@@ -52,6 +56,7 @@
 .svc-p{margin-top:auto;display:flex;justify-content:space-between;align-items:baseline;gap:12px;padding-top:12px;border-top:1px solid rgba(255,255,255,.22);font-size:.95rem}
 .svc-p strong{font-size:1.05rem}
 .svc-tool{position:relative;z-index:1;align-self:flex-start;color:#fff;font-weight:600;text-underline-offset:4px;padding:6px 0;transition:opacity .15s}
+@media (max-width:640px){.svc-tool{display:inline-flex;align-items:center;min-height:44px;padding:10px 0}}
 @media (max-width:880px){.hx-g{grid-template-columns:1fr}}
 .svc:active .svc-film{opacity:.85}
 .svc:active{transform:scale(0.985);transition:transform .1s ease-out}
