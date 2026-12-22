@@ -557,6 +557,54 @@ ${row(n >= 250 && n <= 900, tr(`${n} mots : ${n < 250 ? "un peu court, détaille
     set("einv", Math.max(0, Math.ceil((Date.parse("2027-09-01") - Date.now()) / 864e5)));
   }
 
+  // ---------- Creanzo: late payment penalties and reminder letters (art. L. 441-10 Code de commerce) ----------
+  const DAY = 864e5, utc = (iso) => Date.parse(iso + "T00:00:00Z");
+  // Days late are split by half-year: each one has its own rate (ECB rate on 1 January or 1 July, plus 10 points).
+  function penalties(amount, due, until, rates, own) {
+    const halves = Object.keys(rates).sort(), parts = [];
+    let day = utc(due) + DAY; const end = utc(until);
+    while (day <= end) {
+      const d = new Date(day), y = d.getUTCFullYear(), first = d.getUTCMonth() < 6;
+      const stop = Math.min(end, Date.UTC(first ? y : y + 1, first ? 6 : 0, 1) - DAY), key = `${y}-${first ? "01" : "07"}-01`;
+      const days = Math.round((stop - day) / DAY) + 1, known = key in rates, rate = own || rates[known ? key : halves.filter((h) => h < key).pop() ?? halves[0]] + 10;
+      parts.push({ from: day, to: stop, days, rate, known: known || !!own, sum: amount * rate / 100 * days / 365 });
+      day = stop + DAY;
+    }
+    const sum = Math.round(parts.reduce((s, p) => s + p.sum, 0) * 100) / 100;
+    return { parts, days: parts.reduce((s, p) => s + p.days, 0), sum, total: Math.round((amount + sum + (parts.length ? 40 : 0)) * 100) / 100 };
+  }
+  function relance(root) {
+    const f = $("form", root), res = $(".t-res", root), out = $("[name=texte]", root), subject = $("[name=objet]", root), status = $(".t-status", root);
+    const rates = JSON.parse(root.dataset.taux), texts = [...document.querySelectorAll("[data-lettre]")].map((x) => x.textContent), subjects = [...document.querySelectorAll("[data-objet]")].map((x) => x.textContent);
+    const eur = (n) => n.toLocaleString("fr-FR", { style: "currency", currency: "EUR" }), pct = (n) => `${n.toLocaleString("fr-FR", { minimumFractionDigits: 2 })} %`;
+    const date = (t) => new Date(t).toLocaleDateString("fr-FR", { timeZone: "UTC", day: "numeric", month: "long", year: "numeric" });
+    const run = () => {
+      status.textContent = "";
+      const amount = +f.montant.value || 0, due = f.echeance.value, until = f.arret.value, ready = due && until && due >= "2024-01-01";
+      const p = ready ? penalties(amount, due, until, rates, +f.taux.value || 0) : { parts: [], days: 0, sum: 0, total: amount };
+      res.innerHTML = !ready ? `<p class="t-warn">Indiquez la date limite de paiement, à partir du 1er janvier 2024, et la date de calcul.</p>`
+        : !p.days ? `<p class="t-warn">La facture n'est pas encore en retard à cette date : aucune pénalité n'est due.</p>`
+        : `<div class="t-kpis"><div><span class="num">${p.days} j</span><small>de retard</small></div><div><span class="num">${eur(p.sum)}</span><small>de pénalités</small></div>
+<div><span class="num">${eur(p.total)}</span><small>à réclamer, avec les 40 € d'indemnité</small></div></div>
+<p class="t-mute">${p.parts.map((x) => `${x.days} j à ${pct(x.rate)} (du ${date(x.from)} au ${date(x.to)}) : ${eur(x.sum)}`).join("<br>")}${p.parts.some((x) => !x.known) ? "<br>Le taux du nouveau semestre n'est pas encore repris ici : le dernier taux connu est utilisé." : ""}</p>`;
+      const rateText = [...new Set(p.parts.map((x) => pct(x.rate)))].join(" puis ");
+      const say = { "numéro": f.numero.value.trim(), "échéance": due && date(utc(due)), montant: amount && eur(amount), "délai": f.delai.value, jours: p.days || "", date: until && date(utc(until)),
+        "pénalités": p.days ? eur(p.sum) : "", taux: rateText, total: p.days ? eur(p.total) : "", "votre entreprise": f.moi.value.trim(), "votre client": f.client.value.trim() };
+      const fill = (t) => t.replace(/\[([^\]]+)\]/g, (all, k) => say[k] || all), n = +f.lettre.value;
+      subject.value = fill(subjects[n]); out.value = fill(texts[n]);
+    };
+    f.addEventListener("input", run); f.addEventListener("submit", (ev) => ev.preventDefault());
+    $("[data-copy]", root).addEventListener("click", async () => {
+      try { await navigator.clipboard.writeText(`Objet : ${subject.value}\n\n${out.value}`); status.textContent = "Lettre copiée."; } catch { out.select(); status.textContent = "Sélectionnée : copiez-la avec votre clavier."; }
+    });
+    $("[data-doc]", root).addEventListener("click", () => {
+      const html = `<html><head><meta charset="utf-8"></head><body style="font-family:Calibri,sans-serif"><p><b>Objet : ${esc(subject.value)}</b></p>${out.value.split("\n\n").map((x) => `<p>${esc(x).replace(/\n/g, "<br>")}</p>`).join("")}</body></html>`;
+      const a = document.createElement("a"); a.href = URL.createObjectURL(new Blob(["\ufeff" + html], { type: "application/msword" }));
+      a.download = "relance-facture.doc"; document.body.appendChild(a); a.click(); setTimeout(() => { URL.revokeObjectURL(a.href); a.remove(); }, 500);
+    });
+    run();
+  }
+
   // ---------- Hub: which service fits ----------
   function hub(root) {
     const f = $("form", root), res = $(".t-res", root), map = JSON.parse(root.dataset.map || "{}");
@@ -566,6 +614,6 @@ ${row(n >= 250 && n <= 900, tr(`${n} mots : ${n < 250 ? "un peu court, détaille
     });
   }
 
-  if (DOC) { const RUN = { localoom, signaldesk, flowpatch, careerlift, soumissio, solvaro, factelio, pulse, hub }; document.querySelectorAll("[data-tool]").forEach((el) => RUN[el.dataset.tool]?.(el)); }
-  if (typeof module !== "undefined") module.exports = { icsText, checkPair, nums, csvParse, words, riskOf, invoiceFields, invoiceChecks, xmlFromPdf, sirenOk, vatFor, DEMO };  // node self-test only
+  if (DOC) { const RUN = { localoom, signaldesk, flowpatch, careerlift, soumissio, solvaro, factelio, relance, pulse, hub }; document.querySelectorAll("[data-tool]").forEach((el) => RUN[el.dataset.tool]?.(el)); }
+  if (typeof module !== "undefined") module.exports = { penalties, icsText, checkPair, nums, csvParse, words, riskOf, invoiceFields, invoiceChecks, xmlFromPdf, sirenOk, vatFor, DEMO };  // node self-test only
 })();
