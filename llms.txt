@@ -14,6 +14,7 @@
 
 ## Guides (French)
 
+- [Client en liquidation judiciaire : déclarer votre créance en 2 mois](https://kaldevo.fr/guides/client-liquidation-judiciaire-declarer-creance.html): Un client placé en liquidation judiciaire ? Vérifiez la procédure sur le BODACC, comptez le délai de deux mois et déclarez votre créance au mandataire, étape par étape.
 - [Facture électronique 2026 : petite entreprise concernée ?](https://kaldevo.fr/guides/facture-electronique-2026-petite-entreprise.html): Réception obligatoire depuis le 1er septembre 2026, émission au 1er septembre 2027 : qui est concerné, même sans TVA, et la checklist.
 - [Choisir un prestataire B2B : les critères fiables](https://kaldevo.fr/guides/choisir-prestataire-b2b.html): Choisir un prestataire B2B : exemple complet, prix publiés, limites écrites, méthode de contrôle, conditions de correction et de remboursement.
 - [Prix fixe ou régie : comment choisir le bon modèle](https://kaldevo.fr/guides/prix-fixe-ou-regie.html): Prix fixe ou régie : différences, avantages, risques et cas d'usage pour choisir le bon modèle de facturation selon votre besoin.
