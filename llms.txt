@@ -14,6 +14,7 @@
 
 ## Guides (French)
 
+- [Chiffres officiels marchés publics : novembre 2026 à 6 198 avis](https://kaldevo.fr/guides/chiffres-marches-publics.html): Dernier mois, évolution sur un an, 12 mois détaillés, 5 premiers départements et domaines, limites du périmètre BOAMP.
 - [Client en liquidation judiciaire : déclarer votre créance en 2 mois](https://kaldevo.fr/guides/client-liquidation-judiciaire-declarer-creance.html): Un client placé en liquidation judiciaire ? Vérifiez la procédure sur le BODACC, comptez le délai de deux mois et déclarez votre créance au mandataire, étape par étape.
 - [Facture électronique 2026 : petite entreprise concernée ?](https://kaldevo.fr/guides/facture-electronique-2026-petite-entreprise.html): Réception obligatoire depuis le 1er septembre 2026, émission au 1er septembre 2027 : qui est concerné, même sans TVA, et la checklist.
 - [Choisir un prestataire B2B : les critères fiables](https://kaldevo.fr/guides/choisir-prestataire-b2b.html): Choisir un prestataire B2B : exemple complet, prix publiés, limites écrites, méthode de contrôle, conditions de correction et de remboursement.
