@@ -1,4 +1,7 @@
-// ATLAS front-end: brief, support and dossier pages. No tracking, no cookies. Token stays in the URL fragment + sessionStorage.
+// ATLAS front-end: brief, support and dossier pages. No cookies. Token stays in the URL fragment + sessionStorage.
+// Visit counter (public pages only): what follows "?" or "#" in the address is never sent.
+window.va = window.va || function () { (window.vaq = window.vaq || []).push(arguments); };
+window.va("beforeSend", (e) => ({ ...e, url: e.url.split(/[?#]/)[0] }));
 const API = "https://zkglztkplmzktemdjgnr.supabase.co/functions/v1";
 const L = document.documentElement.lang === "en" ? "en" : "fr";
 const T = {

@@ -120,7 +120,7 @@ legend{font-weight:600;padding:0}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
 .crumbs{font-size:.9rem;padding-top:24px;opacity:.8}.crumbs a{text-decoration:underline;text-underline-offset:3px}
 .guide{max-width:760px}.guide h1{font-size:clamp(1.9rem,4.2vw,2.8rem);line-height:1.1}.guide .lead{margin:14px 0 8px;font-size:1.1rem}
-.guide p,.guide li{line-height:1.65}.guide p{margin-top:1em}.guide ul,.guide ol{padding-left:1.25em;margin:12px 0}.guide li+li{margin-top:6px}
+.guide{overflow-wrap:anywhere}.guide h3{font-size:1.15rem;margin:24px 0 8px}.guide p,.guide li{line-height:1.65}.guide p{margin-top:1em}.guide ul,.guide ol{padding-left:1.25em;margin:12px 0}.guide li+li{margin-top:6px}
 .guide a{text-decoration:underline;text-underline-offset:3px}.guide .btn{text-decoration:none}
 .guide-cta{margin-top:40px;padding-top:20px;border-top:1px solid currentColor}.guide-rel h2{font-size:1.15rem;margin-top:28px}
 .guide-list{list-style:none;padding:0;margin:24px 0 72px;display:grid;gap:12px;grid-template-columns:repeat(auto-fill,minmax(min(100%,340px),1fr))}
@@ -210,6 +210,11 @@ legend{font-weight:600;padding:0}
 .t-dl[data-level=bad]{background:#fdecea;color:#8a1c14}.t-dl[data-level=ok]{background:#eceeea;color:#4b5249}
 .t-tenders details{margin-top:6px}.t-tenders details p{font-size:.92rem;color:var(--muted);margin-top:4px}
 .tool [hidden]{display:none!important}
+.v-box{margin:20px 0 36px;padding:clamp(16px,2.4vw,24px)}.v-box [hidden]{display:none!important}.v-box form{display:grid;gap:16px;grid-template-columns:repeat(auto-fit,minmax(220px,1fr))}.v-box select,.v-box input{width:100%}
+.v-box .v-list{list-style:none;padding:0;margin:12px 0 0}.v-box .v-list li{padding:16px 0;margin:0;border-top:1px solid var(--line)}.v-box .v-list li::before{content:none}
+.v-box details{grid-column:1/-1;padding:0;border:0}.v-box summary{padding:12px 0}.v-fold{display:grid;gap:16px;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));padding:4px 0 12px}
+.v-list p{margin:12px 0 0}.v-list .v-h{margin:0;font-size:1.1rem}.v-h span{color:var(--muted);margin-left:8px}
+.v-copy{font:inherit;font-size:.86rem;font-weight:600;color:var(--accent);background:none;border:0;padding:11px 8px;margin:-11px 0;cursor:pointer;text-decoration:underline;text-underline-offset:3px}
 /* Docelyn: check list + verdict */
 .t-verdict{display:flex;gap:12px;align-items:center;margin:16px 0 8px;font-weight:600}.t-verdict strong{padding:6px 12px;border-radius:8px;background:#e8f4ec;color:#0f5d33}
 .t-verdict[data-level=mid] strong{background:#fdf1dc;color:#7a4a00}.t-verdict[data-level=bad] strong{background:#fdecea;color:#8a1c14}

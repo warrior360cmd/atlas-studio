@@ -605,6 +605,60 @@ ${row(n >= 250 && n <= 900, tr(`${n} mots : ${n < 250 ? "un peu court, détaille
     run();
   }
 
+  // ---------- Candiluma: action verbs for a CV ----------
+  // Every word typed must be found (accents and case ignored) in the verb, its English or its lines.
+  function verbMatch(text, family, query, chosen) {
+    const t = fold(text); return (!chosen || family === chosen) && fold(query).split(/\s+/).every((w) => t.includes(w));
+  }
+  function verbes(root) {
+    const f = $("form", root), status = $(".t-status", root), more = $("[data-more]", root), rows = [...root.querySelectorAll(".v-list li")], FIRST = 8;
+    const texts = rows.map((li) => [...li.querySelectorAll(".v-h, [data-copy]")].map((x) => x.dataset.copy || x.textContent).join(" "));
+    let all = false;
+    const run = () => {
+      const found = rows.filter((li, i) => { li.hidden = !verbMatch(texts[i], li.dataset.famille, f.q.value.trim(), f.famille.value); return !li.hidden; });
+      if (!all) found.slice(FIRST).forEach((li) => { li.hidden = true; });
+      more.hidden = all || found.length <= FIRST; more.textContent = `Voir les ${found.length} verbes`;
+      status.textContent = found.length ? `${found.length} verbe${found.length > 1 ? "s" : ""}` : "Aucun verbe trouvé. Essayez un mot plus court.";
+    };
+    f.addEventListener("input", () => { all = false; run(); }); f.addEventListener("submit", (ev) => ev.preventDefault());
+    more.addEventListener("click", () => { all = true; run(); });
+    copyable(root); run();
+  }
+  function copyable(root) {
+    root.addEventListener("click", async (ev) => {
+      const b = ev.target.closest("[data-copy]"); if (!b) return;
+      try { await navigator.clipboard.writeText(b.dataset.copy); b.textContent = "Copié"; } catch { b.textContent = "Sélectionnez la ligne"; }
+      setTimeout(() => { b.textContent = "Copier"; }, 1600);
+    });
+  }
+
+  // ---------- Candiluma: language level on a CV ----------
+  // ETS gives a minimum per section: the level is the weaker section's. null: not a real score; "": under A1.
+  function toeicLevel(marks, oral, written) {
+    if (![oral, written].every((s) => s >= 5 && s <= 495 && s % 5 === 0)) return null;
+    const passed = Math.min(...[[marks.oral, oral], [marks.ecrit, written]].map(([m, s]) => m.filter((x) => s >= x).length));
+    return ["", "A1", "A2", "B1", "B2", "C1"][passed];
+  }
+  function levelLines(map, fr, en, level, total, year) {
+    const proof = total ? `TOEIC ${total}/990${year ? `, ${year}` : ""}` : "";
+    return { fr: `${fr} : ${level} (${proof || map.fr[level]})`, en: `${en}: ${level} (${proof || map.en[level]})` };
+  }
+  function niveau(root) {
+    const f = $("form", root), status = $(".t-status", root), map = JSON.parse(root.dataset.map), test = $("[data-toeic]", root);
+    const run = () => {
+      const lang = f.langue.selectedOptions[0], english = lang.value === "English";
+      test.hidden = !english;
+      const given = english && f.oral.value && f.ecrit.value, oral = +f.oral.value, written = +f.ecrit.value;
+      const found = given ? toeicLevel(map.toeic, oral, written) : "", year = f.annee.checkValidity() ? f.annee.value : "";
+      status.textContent = !given ? (english && (f.oral.value || f.ecrit.value) ? "Ajoutez le score de l’autre épreuve." : "")
+        : found === null ? "Un score TOEIC va de 5 à 495 par épreuve, de 5 en 5." : found ? `Vos scores donnent le niveau ${found}.` : "Ces scores sont sous le niveau A1 : mieux vaut ne pas les indiquer.";
+      const lines = levelLines(map, lang.textContent, lang.value, found || f.niveau.value, found ? oral + written : 0, year);
+      for (const k of ["fr", "en"]) { const s = $(`[data-line="${k}"]`, root); s.textContent = lines[k]; s.parentNode.querySelector("[data-copy]").dataset.copy = lines[k]; }
+    };
+    f.addEventListener("input", run); f.addEventListener("submit", (ev) => ev.preventDefault());
+    copyable(root); run();
+  }
+
   // ---------- Hub: which service fits ----------
   function hub(root) {
     const f = $("form", root), res = $(".t-res", root), map = JSON.parse(root.dataset.map || "{}");
@@ -614,6 +668,6 @@ ${row(n >= 250 && n <= 900, tr(`${n} mots : ${n < 250 ? "un peu court, détaille
     });
   }
 
-  if (DOC) { const RUN = { localoom, signaldesk, flowpatch, careerlift, soumissio, solvaro, factelio, relance, pulse, hub }; document.querySelectorAll("[data-tool]").forEach((el) => RUN[el.dataset.tool]?.(el)); }
-  if (typeof module !== "undefined") module.exports = { penalties, icsText, checkPair, nums, csvParse, words, riskOf, invoiceFields, invoiceChecks, xmlFromPdf, sirenOk, vatFor, DEMO };  // node self-test only
+  if (DOC) { const RUN = { localoom, signaldesk, flowpatch, careerlift, soumissio, solvaro, factelio, relance, verbes, niveau, pulse, hub }; document.querySelectorAll("[data-tool]").forEach((el) => RUN[el.dataset.tool]?.(el)); }
+  if (typeof module !== "undefined") module.exports = { penalties, verbMatch, toeicLevel, levelLines, icsText, checkPair, nums, csvParse, words, riskOf, invoiceFields, invoiceChecks, xmlFromPdf, sirenOk, vatFor, DEMO };  // node self-test only
 })();
