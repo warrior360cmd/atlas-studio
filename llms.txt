@@ -14,7 +14,7 @@
 
 ## Guides (French)
 
-- [Vérifier une entreprise avant de signer un contrat : les étapes](https://kaldevo.fr/guides/verifier-une-entreprise-avant-contrat.html): Comment vérifier si une entreprise est fiable avant de signer un contrat : SIREN, Kbis, RNE, BODACC, santé financière, dirigeants et contrat.
+- [Vérifier une entreprise avant contrat : les étapes](https://kaldevo.fr/guides/verifier-une-entreprise-avant-contrat.html): Comment vérifier une entreprise avant de signer un contrat : SIREN, Kbis, RNE, BODACC, santé financière, dirigeants et contrat.
 - [Factur-X : c'est quoi ? Le format PDF + XML](https://kaldevo.fr/guides/factur-x-c-est-quoi.html): Factur-X expliqué simplement : un PDF lisible qui embarque un fichier XML, le calendrier 2026-2027, les mentions obligatoires et la plateforme agréée.
 - [Relancer un client pour facture impayée : étapes et délais](https://kaldevo.fr/guides/relance-facture-impayee-client.html): Comment relancer un client pour une facture impayée : étapes de la relance amiable à la mise en demeure, délais légaux et montants officiels.
 - [Chiffres officiels marchés publics : novembre 2026 à 6 198 avis](https://kaldevo.fr/guides/chiffres-marches-publics.html): Dernier mois, évolution sur un an, 12 mois détaillés, 5 premiers départements et domaines, limites du périmètre BOAMP.
