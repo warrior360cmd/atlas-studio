@@ -14,6 +14,8 @@
 
 ## Guides (French)
 
+- [Facturation électronique : obligation 2026-2027](https://kaldevo.fr/guides/calendrier-facturation-electronique.html): Réception obligatoire dès le 1er septembre 2026, émission pour les PME et micro-entreprises au plus tard le 1er septembre 2027.
+- [Archivage facture électronique : combien de temps la conserver ?](https://kaldevo.fr/guides/archivage-facture-electronique.html): Facture électronique : durée légale de conservation (dix ans selon le Code de commerce), règles d'intégrité et checklist pour une PME.
 - [Mémoire technique appel d'offre : guide complet pour les PME](https://kaldevo.fr/guides/memoire-technique-appel-doffre.html): Mémoire technique dans un appel d'offre public : c'est quoi, obligatoire ou non, que mettre dedans pour une petite entreprise de services.
 - [Vérifier une entreprise avant contrat : les étapes](https://kaldevo.fr/guides/verifier-une-entreprise-avant-contrat.html): Comment vérifier une entreprise avant de signer un contrat : SIREN, Kbis, RNE, BODACC, santé financière, dirigeants et contrat.
 - [Factur-X : c'est quoi ? Le format PDF + XML](https://kaldevo.fr/guides/factur-x-c-est-quoi.html): Factur-X expliqué simplement : un PDF lisible qui embarque un fichier XML, le calendrier 2026-2027, les mentions obligatoires et la plateforme agréée.
