@@ -15,7 +15,7 @@
 ## Guides (French)
 
 - [Délai de paiement du solde de tout compte](https://kaldevo.fr/guides/delai-paiement-solde-tout-compte.html): Délai de paiement du solde de tout compte : définition légale, reçu et délai de dénonciation de six mois. Exemple fictif et questions fréquentes.
-- [Automatiser son business en ligne : par où commencer](https://kaldevo.fr/guides/automatiser-son-business-en-ligne.html): Comment automatiser son business en ligne : tâches prioritaires, outils no-code, règles de protection des données et exemple concret.
+- [Automatiser son business en ligne](https://kaldevo.fr/guides/automatiser-son-business-en-ligne.html): Comment automatiser son business en ligne : tâches prioritaires, outils no-code, règles de protection des données et exemple concret.
 - [Prestation en régie : choix et garde-fous](https://kaldevo.fr/guides/prestation-en-regie.html): Prestation en régie : quand choisir la régie, ce que la loi impose et les garde-fous à exiger dans votre contrat.
 - [Facture impayée : comment faire, étapes et délais](https://kaldevo.fr/guides/facture-impayee-comment-faire.html): Que faire face à une facture impayée : vérifier l'échéance, relancer à l'amiable, mettre en demeure, appliquer les pénalités et saisir le tribunal.
 - [Facturation électronique : obligation 2026-2027](https://kaldevo.fr/guides/calendrier-facturation-electronique.html): Réception obligatoire dès le 1er septembre 2026, émission pour les PME et micro-entreprises au plus tard le 1er septembre 2027.
