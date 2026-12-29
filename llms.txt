@@ -14,7 +14,7 @@
 
 ## Guides (French)
 
-- [Facture impayée : recours devant le tribunal judiciaire](https://kaldevo.fr/guides/facture-impayee-recours-tribunal.html): Facture impayée : vérification, mise en demeure, tribunal judiciaire et déclaration de créance en procédure collective.
+- [Facture impayée : recours devant le tribunal judiciaire](https://kaldevo.fr/guides/facture-impayee-recours-tribunal.html): Facture impayée : mise en demeure, recours devant le tribunal judiciaire et déclaration de créance en procédure collective. Guide pratique pour agir.
 - [Facture impayée : procédure judiciaire](https://kaldevo.fr/guides/facture-impayee-procedure-judiciaire.html): Que faire face à une facture impayée ? Découvrez la procédure judiciaire, les délais de paiement et les recours prévus par le code de commerce.
 - [Délai de paiement code civil : ce que le juge peut décider](https://kaldevo.fr/guides/delai-paiement-code-civil.html): Délai de paiement code civil : l'article 1343-5 permet au juge de reporter ou d'échelonner le paiement dans la limite de deux ans.
 - [Délai de paiement du solde de tout compte](https://kaldevo.fr/guides/delai-paiement-solde-tout-compte.html): Délai de paiement du solde de tout compte : définition légale, reçu et délai de dénonciation de six mois. Exemple fictif et questions fréquentes.
