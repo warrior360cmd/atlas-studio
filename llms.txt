@@ -14,6 +14,7 @@
 
 ## Guides (French)
 
+- [Facture impayée : procédure judiciaire](https://kaldevo.fr/guides/facture-impayee-procedure-judiciaire.html): Facture impayée : procédure judiciaire et délais. Ce que dit le code de commerce, avec un exemple fictif et des questions fréquentes.
 - [Délai de paiement code civil : ce que le juge peut décider](https://kaldevo.fr/guides/delai-paiement-code-civil.html): Délai de paiement code civil : l'article 1343-5 permet au juge de reporter ou d'échelonner le paiement dans la limite de deux ans.
 - [Délai de paiement du solde de tout compte](https://kaldevo.fr/guides/delai-paiement-solde-tout-compte.html): Délai de paiement du solde de tout compte : définition légale, reçu et délai de dénonciation de six mois. Exemple fictif et questions fréquentes.
 - [Automatiser son business en ligne](https://kaldevo.fr/guides/automatiser-son-business-en-ligne.html): Comment automatiser son business en ligne : tâches prioritaires, outils no-code, règles de protection des données et exemple concret.
