@@ -14,6 +14,7 @@
 
 ## Guides (French)
 
+- [Client en redressement judiciaire : que faire pour être payé ?](https://kaldevo.fr/guides/client-redressement-judiciaire-que-faire.html): Votre client est en redressement judiciaire : déclaration de créance dans les deux mois, délais, forclusion et relevé de forclusion. Le guide pratique.
 - [CV ATS : c'est quoi et comment le préparer](https://kaldevo.fr/guides/cv-ats-quest-ce-que-c-est.html): CV ATS : c'est quoi un CV lisible par les logiciels de recrutement, quelles mentions y mettre et quelles erreurs éviter. Guide pratique.
 - [Facture impayée : recours devant le tribunal judiciaire](https://kaldevo.fr/guides/facture-impayee-recours-tribunal.html): Facture impayée : mise en demeure, recours devant le tribunal judiciaire et déclaration de créance en procédure collective. Guide pratique pour agir.
 - [Facture impayée : procédure judiciaire](https://kaldevo.fr/guides/facture-impayee-procedure-judiciaire.html): Que faire face à une facture impayée ? Découvrez la procédure judiciaire, les délais de paiement et les recours prévus par le code de commerce.
