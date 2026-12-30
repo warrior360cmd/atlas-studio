@@ -561,6 +561,7 @@ ${row(n >= 250 && n <= 900, tr(`${n} mots : ${n < 250 ? "un peu court, détaille
   const DAY = 864e5, utc = (iso) => Date.parse(iso + "T00:00:00Z");
   // Days late are split by half-year: each one has its own rate (ECB rate on 1 January or 1 July, plus 10 points).
   function penalties(amount, due, until, rates, own) {
+    if (!Number.isFinite(amount) || amount <= 0) return { parts: [], days: 0, sum: 0, total: 0 };
     const halves = Object.keys(rates).sort(), parts = [];
     let day = utc(due) + DAY; const end = utc(until);
     while (day <= end) {
@@ -575,12 +576,16 @@ ${row(n >= 250 && n <= 900, tr(`${n} mots : ${n < 250 ? "un peu court, détaille
   }
   function relance(root) {
     const f = $("form", root), res = $(".t-res", root), out = $("[name=texte]", root), subject = $("[name=objet]", root), status = $(".t-status", root);
+    const copy = $("[data-copy]", root), doc = $("[data-doc]", root);
     const rates = JSON.parse(root.dataset.taux), texts = [...document.querySelectorAll("[data-lettre]")].map((x) => x.textContent), subjects = [...document.querySelectorAll("[data-objet]")].map((x) => x.textContent);
     const eur = (n) => n.toLocaleString("fr-FR", { style: "currency", currency: "EUR" }), pct = (n) => `${n.toLocaleString("fr-FR", { minimumFractionDigits: 2 })} %`;
     const date = (t) => new Date(t).toLocaleDateString("fr-FR", { timeZone: "UTC", day: "numeric", month: "long", year: "numeric" });
     const run = () => {
       status.textContent = "";
-      const amount = +f.montant.value || 0, due = f.echeance.value, until = f.arret.value, ready = due && until && due >= "2024-01-01";
+      const amount = Number(f.montant.value), due = f.echeance.value, until = f.arret.value, ready = due && until && due >= "2024-01-01";
+      const validAmount = Number.isFinite(amount) && amount > 0;
+      copy.disabled = doc.disabled = !validAmount;
+      if (!validAmount) { res.innerHTML = `<p class="t-warn">Indiquez un montant impayé strictement positif.</p>`; subject.value = out.value = ""; return; }
       const p = ready ? penalties(amount, due, until, rates, +f.taux.value || 0) : { parts: [], days: 0, sum: 0, total: amount };
       res.innerHTML = !ready ? `<p class="t-warn">Indiquez la date limite de paiement, à partir du 1er janvier 2024, et la date de calcul.</p>`
         : !p.days ? `<p class="t-warn">La facture n'est pas encore en retard à cette date : aucune pénalité n'est due.</p>`
@@ -594,10 +599,12 @@ ${row(n >= 250 && n <= 900, tr(`${n} mots : ${n < 250 ? "un peu court, détaille
       subject.value = fill(subjects[n]); out.value = fill(texts[n]);
     };
     f.addEventListener("input", run); f.addEventListener("submit", (ev) => ev.preventDefault());
-    $("[data-copy]", root).addEventListener("click", async () => {
+    copy.addEventListener("click", async () => {
+      if (copy.disabled) return;
       try { await navigator.clipboard.writeText(`Objet : ${subject.value}\n\n${out.value}`); status.textContent = "Lettre copiée."; } catch { out.select(); status.textContent = "Sélectionnée : copiez-la avec votre clavier."; }
     });
-    $("[data-doc]", root).addEventListener("click", () => {
+    doc.addEventListener("click", () => {
+      if (doc.disabled) return;
       const html = `<html><head><meta charset="utf-8"></head><body style="font-family:Calibri,sans-serif"><p><b>Objet : ${esc(subject.value)}</b></p>${out.value.split("\n\n").map((x) => `<p>${esc(x).replace(/\n/g, "<br>")}</p>`).join("")}</body></html>`;
       const a = document.createElement("a"); a.href = URL.createObjectURL(new Blob(["\ufeff" + html], { type: "application/msword" }));
       a.download = "relance-facture.doc"; document.body.appendChild(a); a.click(); setTimeout(() => { URL.revokeObjectURL(a.href); a.remove(); }, 500);
