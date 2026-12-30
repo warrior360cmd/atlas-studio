@@ -612,6 +612,40 @@ ${row(n >= 250 && n <= 900, tr(`${n} mots : ${n < 250 ? "un peu court, détaille
     run();
   }
 
+  // ---------- Creanzo: late payment penalties calculator (same penalties() as the letter tool) ----------
+  function penalites(root) {
+    const f = $("form", root), res = $(".t-res", root), status = $(".t-status", root), copy = $("[data-copy]", root);
+    const rates = JSON.parse(root.dataset.taux);
+    const eur = (n) => n.toLocaleString("fr-FR", { style: "currency", currency: "EUR" });
+    const pct = (n) => `${n.toLocaleString("fr-FR", { minimumFractionDigits: 2 })} %`;
+    const date = (t) => new Date(t).toLocaleDateString("fr-FR", { timeZone: "UTC", day: "numeric", month: "long", year: "numeric" });
+    const run = () => {
+      status.textContent = "";
+      const amount = Number(f.montant.value), due = f.echeance.value, until = f.arret.value, own = f.taux.value.trim() === "" ? 0 : Number(f.taux.value);
+      const ready = due && until && due >= "2024-01-01" && until >= due;
+      const validAmount = Number.isFinite(amount) && amount > 0 && amount <= 99999999;
+      const validRate = f.taux.value.trim() === "" || (Number.isFinite(own) && own >= 0 && own <= 100);
+      copy.disabled = !(validAmount && validRate && ready);
+      if (!validAmount) { res.innerHTML = `<p class="t-warn">Indiquez un montant strictement positif, au maximum 99 999 999 €.</p>`; return; }
+      if (!validRate) { res.innerHTML = `<p class="t-warn">Le taux de vos conditions de vente doit être compris entre 0 et 100 %.</p>`; return; }
+      if (!ready) { res.innerHTML = `<p class="t-warn">Indiquez la date limite de paiement, à partir du 1er janvier 2024, puis la date de calcul, au même titre ou après.</p>`; return; }
+      const p = penalties(amount, due, until, rates, own);
+      if (!p.days) { res.innerHTML = `<p class="t-warn">La facture n'est pas encore en retard à cette date : aucune pénalité n'est due.</p>`; copy.disabled = true; return; }
+      res.innerHTML = !ready ? `<p class="t-warn">Indiquez la date limite de paiement, à partir du 1er janvier 2024, et la date de calcul.</p>`
+        : !p.days ? `<p class="t-warn">La facture n'est pas encore en retard à cette date : aucune pénalité n'est due.</p>`
+        : `<div class="t-kpis"><div><span class="num">${p.days} j</span><small>de retard</small></div><div><span class="num">${eur(p.sum)}</span><small>de pénalités</small></div>
+<div><span class="num">${eur(p.total)}</span><small>à réclamer, avec les 40 € d'indemnité</small></div></div>
+<p class="t-mute">${p.parts.map((x) => `${x.days} j à ${pct(x.rate)} (du ${date(x.from)} au ${date(x.to)}) : ${eur(x.sum)}`).join("<br>")}${p.parts.some((x) => !x.known) ? "<br>Le taux du nouveau semestre n'est pas encore repris ici : le dernier taux connu est utilisé." : ""}</p>`;
+      copy.dataset.copy = p.days ? `Retard : ${p.days} jours. Pénalités : ${eur(p.sum)}. Indemnité forfaitaire : 40,00 €. Total : ${eur(p.total)}.` : "";
+    };
+    f.addEventListener("input", run); f.addEventListener("submit", (ev) => ev.preventDefault());
+    copy.addEventListener("click", async () => {
+      if (copy.disabled || !copy.dataset.copy) return;
+      try { await navigator.clipboard.writeText(copy.dataset.copy); status.textContent = "Résultat copié."; } catch { status.textContent = "Copie impossible sur ce navigateur."; }
+    });
+    run();
+  }
+
   // ---------- Candiluma: action verbs for a CV ----------
   // Every word typed must be found (accents and case ignored) in the verb, its English or its lines.
   function verbMatch(text, family, query, chosen) {
@@ -675,6 +709,6 @@ ${row(n >= 250 && n <= 900, tr(`${n} mots : ${n < 250 ? "un peu court, détaille
     });
   }
 
-  if (DOC) { const RUN = { localoom, signaldesk, flowpatch, careerlift, soumissio, solvaro, factelio, relance, verbes, niveau, pulse, hub }; document.querySelectorAll("[data-tool]").forEach((el) => RUN[el.dataset.tool]?.(el)); }
+  if (DOC) { const RUN = { localoom, signaldesk, flowpatch, careerlift, soumissio, solvaro, factelio, relance, penalites, verbes, niveau, pulse, hub }; document.querySelectorAll("[data-tool]").forEach((el) => RUN[el.dataset.tool]?.(el)); }
   if (typeof module !== "undefined") module.exports = { penalties, verbMatch, toeicLevel, levelLines, icsText, checkPair, nums, csvParse, words, riskOf, invoiceFields, invoiceChecks, xmlFromPdf, sirenOk, vatFor, DEMO };  // node self-test only
 })();
