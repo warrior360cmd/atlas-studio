@@ -14,6 +14,7 @@
 
 ## Guides (French)
 
+- [Que faire après une mise en demeure sans réponse ?](https://kaldevo.fr/guides/que-faire-apres-mise-en-demeure-facture-impayee.html): Mise en demeure sans réponse : recours judiciaires, procédure collective et déclaration de créance au mandataire judiciaire.
 - [Délai de paiement d'une facture entre professionnels](https://kaldevo.fr/guides/delai-paiement-facture-entre-professionnels.html): Quel délai de paiement légal s'applique à une facture entre professionnels, comment faire respecter l'échéance et agir en cas de dépassement.
 - [Comptes de liquidation judiciaire : les lire en créancier](https://kaldevo.fr/guides/comptes-liquidation-judiciaire-lire.html): Que sont les comptes de liquidation, qui les établit, ce qu'ils contiennent et comment un créancier les lit pour anticiper son paiement.
 - [Vente liquidation judiciaire : patrimoine et paiement créanciers](https://kaldevo.fr/guides/vente-suite-liquidation-judiciaire.html): Comment le liquidateur vend les actifs, dans quel ordre les créanciers sont payés et comment suivre la procédure jusqu'au partage.
