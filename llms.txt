@@ -14,7 +14,7 @@
 
 ## Guides (French)
 
-- [Délai de paiement entre professionnels : 30 jours, 60 max](https://kaldevo.fr/guides/delai-paiement-facture-entre-professionnels.html): Quel délai de paiement légal s'applique à une facture entre professionnels, comment faire respecter l'échéance et agir en cas de dépassement.
+- [Délai de paiement d'une facture entre professionnels](https://kaldevo.fr/guides/delai-paiement-facture-entre-professionnels.html): Quel délai de paiement légal s'applique à une facture entre professionnels, comment faire respecter l'échéance et agir en cas de dépassement.
 - [Comptes de liquidation judiciaire : les lire en créancier](https://kaldevo.fr/guides/comptes-liquidation-judiciaire-lire.html): Que sont les comptes de liquidation, qui les établit, ce qu'ils contiennent et comment un créancier les lit pour anticiper son paiement.
 - [Vente liquidation judiciaire : patrimoine et paiement créanciers](https://kaldevo.fr/guides/vente-suite-liquidation-judiciaire.html): Comment le liquidateur vend les actifs, dans quel ordre les créanciers sont payés et comment suivre la procédure jusqu'au partage.
 - [Client en liquidation judiciaire : procédure et délais](https://kaldevo.fr/guides/client-liquidation-judiciaire-que-faire.html): Guide pratique : vérification BODACC, délai de 2 mois, déclaration au mandataire.
@@ -30,7 +30,7 @@
 - [Prestation en régie : choix et garde-fous](https://kaldevo.fr/guides/prestation-en-regie.html): Prestation en régie : quand choisir la régie, ce que la loi impose et les garde-fous à exiger dans votre contrat.
 - [Facture impayée : comment faire, étapes et délais](https://kaldevo.fr/guides/facture-impayee-comment-faire.html): Que faire face à une facture impayée : vérifier l'échéance, relancer à l'amiable, mettre en demeure, appliquer les pénalités et saisir le tribunal.
 - [Facturation électronique : obligation 2026-2027](https://kaldevo.fr/guides/calendrier-facturation-electronique.html): Réception obligatoire dès le 1er septembre 2026, émission pour les PME et micro-entreprises au plus tard le 1er septembre 2027.
-- [Archivage facture électronique : durée conservation](https://kaldevo.fr/guides/archivage-facture-electronique.html): Facture électronique : durée légale de conservation (dix ans selon le Code de commerce), règles d'intégrité et checklist pour une PME.
+- [Archivage facture électronique : durée conservation](https://kaldevo.fr/guides/archivage-facture-electronique.html): Facture électronique : durée légale de conservation (dix ans selon le Code de commerce), règles d'intégrité et points à vérifier.
 - [Mémoire technique appel d'offre : guide complet pour les PME](https://kaldevo.fr/guides/memoire-technique-appel-doffre.html): Mémoire technique dans un appel d'offre public : c'est quoi, obligatoire ou non, que mettre dedans pour une petite entreprise de services.
 - [Vérifier une entreprise avant contrat : les étapes](https://kaldevo.fr/guides/verifier-une-entreprise-avant-contrat.html): Comment vérifier une entreprise avant de signer un contrat : SIREN, Kbis, RNE, BODACC, santé financière, dirigeants et contrat.
 - [Factur-X : c'est quoi ? Le format PDF + XML](https://kaldevo.fr/guides/factur-x-c-est-quoi.html): Factur-X expliqué simplement : un PDF lisible qui embarque un fichier XML, le calendrier 2026-2027, les mentions obligatoires et la plateforme agréée.
