@@ -14,6 +14,7 @@
 
 ## Guides (French)
 
+- [Vente liquidation judiciaire : patrimoine et paiement créanciers](https://kaldevo.fr/guides/vente-suite-liquidation-judiciaire.html): Comment le liquidateur vend les actifs, dans quel ordre les créanciers sont payés et comment suivre la procédure jusqu'au partage.
 - [Client en liquidation judiciaire : procédure et délais](https://kaldevo.fr/guides/client-liquidation-judiciaire-que-faire.html): Guide pratique : vérification BODACC, délai de 2 mois, déclaration au mandataire.
 - [Créance née après le jugement d'ouverture : la déclarer](https://kaldevo.fr/guides/creance-ne-apres-jugement-ouverture-liquidation.html): Un client en liquidation judiciaire vous doit aussi une facture née après le jugement : qui l'avertit, dans quel délai la déclarer et comment la chiffrer.
 - [Acheter une entreprise en liquidation judiciaire](https://kaldevo.fr/guides/acheter-entreprise-liquidation-judiciaire.html): Acheter entreprise en liquidation judiciaire : vérifiez le jugement au BODACC, identifiez le liquidateur, faites valider l'offre par un avocat.
