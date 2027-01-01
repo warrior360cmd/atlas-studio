@@ -136,7 +136,7 @@ ${sig.length ? `<p class="t-sig"><strong>${tr("Signaux publics", "Public signals
         const r = await fetch(`https://recherche-entreprises.api.gouv.fr/search?q=${encodeURIComponent(q)}&per_page=5`);
         if (!r.ok) throw new Error(String(r.status));
         const d = await r.json();
-        st.textContent = d.total_results ? tr(`${d.total_results} résultat(s) — les 5 premiers :`, `${d.total_results} result(s) — first 5:`) : tr("Aucune entreprise trouvée.", "No company found.");
+        st.textContent = d.total_results ? tr(`${d.total_results} résultat(s) — les ${Math.min(5, d.total_results)} premier${Math.min(5, d.total_results) > 1 ? "s" : ""} :`, `${d.total_results} result(s) — first ${Math.min(5, d.total_results)}:`) : tr("Aucune entreprise trouvée.", "No company found.");
         list.innerHTML = (d.results || []).map((c, i) => `<details class="t-hit"${i === 0 ? " open" : ""}><summary><strong>${esc(c.nom_complet)}</strong> <span class="t-mute">${esc(c.siege?.libelle_commune || "")} · ${esc(c.siren)}</span></summary>${card(c)}</details>`).join("");
       } catch { st.innerHTML = tr("Registre momentanément indisponible. <a href=\"https://annuaire-entreprises.data.gouv.fr\" rel=\"noopener\" target=\"_blank\">Vérifiez sur le registre officiel</a>.", "Register temporarily unavailable. <a href=\"https://annuaire-entreprises.data.gouv.fr\" rel=\"noopener\" target=\"_blank\">Check the official register</a>."); }
     });
