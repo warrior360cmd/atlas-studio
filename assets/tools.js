@@ -170,7 +170,13 @@ ${sig.length ? `<p class="t-sig"><strong>${tr("Signaux publics", "Public signals
   const RISKY = /(?<!\p{L})(fluent|bilingual|native|expert|guru|ninja|rockstar|passionate|dynamic|motivated|hard-working|team player|perfectionist|dynamique|motivée?|passionnée?|rigoureuse?|rigoureux|autonome|bilingue|courant)(?!\p{L})/giu;
   const PERSO = [[/\b(né|née|born)\b|\b\d{1,2}\/\d{1,2}\/(19|20)\d{2}\b/i, tr("date de naissance", "date of birth")], [/\b\d{2}\s?ans\b|\bage\s?:?\s?\d{2}\b/i, tr("âge", "age")],
     [/\b(marié|mariée|célibataire|married|single|divorcé)/i, tr("situation familiale", "marital status")], [/\bnationalit/i, tr("nationalité", "nationality")], [/\bphoto\b/i, "photo"]];
-  const stem = (w) => (w.length > 4 ? w.replace(/(es|s)$/, "") : w);
+  const stem = (w) => {
+    if (w.length <= 4) return w;
+    // Avoid truncating words like 'micro-services', 'recherchons', 'kubernetes', 'anglais'
+    if (w.includes("-")) return w;
+    // Remove plural 's' only for words ending in vowel + s, not consonant + s
+    return w.replace(/([aeiouy])s$/i, "$1").replace(/([^aeiouy])es$/i, "$1");
+  };
   const lang = (s) => { const w = fold(s).split(/\W+/); const fr = w.filter((x) => ["le", "la", "les", "des", "et", "de", "du", "vous", "pour", "avec"].includes(x)).length;
     const en = w.filter((x) => ["the", "and", "you", "with", "for", "will", "our", "your", "of", "to"].includes(x)).length; return fr > en ? "fr" : en > fr ? "en" : ""; };
   const words = (s) => fold(s).replace(/[^a-z0-9+#.\-\s]/g, " ").split(/\s+/).map((w) => w.replace(/^[.\-]+|[.\-]+$/g, "")).filter((w) => w.length > 2 && !STOP.has(w) && !/^\d+$/.test(w)).map(stem);
@@ -185,8 +191,15 @@ ${sig.length ? `<p class="t-sig"><strong>${tr("Signaux publics", "Public signals
       const risky = [...new Set((cv.value.match(RISKY) || []).map((w) => w.toLowerCase()))];
       const perso = PERSO.filter(([re]) => re.test(cv.value)).map(([, l]) => l);
       const n = (cv.value.match(/\S+/g) || []).length;
-      score.innerHTML = `<strong class="num">${cov} %</strong> ${tr("des mots-clés de l'offre présents dans le CV", "of the job's keywords found in the CV")}`;
-      score.dataset.level = cov >= 70 ? "ok" : cov >= 45 ? "mid" : "bad";
+      if (top.length) {
+        score.innerHTML = `<strong class="num">${cov} %</strong> ${tr("des mots-clés de l'offre présents dans le CV", "of the job's keywords found in the CV")}`;
+      } else {
+        score.innerHTML = `<span class="num">—</span> ${tr("Collez l'offre visée pour voir la couverture", "Paste the target job to see coverage")}`;
+        score.dataset.level = "mid";
+      }
+      if (top.length) {
+        score.dataset.level = cov >= 70 ? "ok" : cov >= 45 ? "mid" : "bad";
+      }
       const lc = lang(cv.value), lj = lang(job.value), mixed = lc && lj && lc !== lj;
       res.innerHTML = `<ul class="t-list">
 ${mixed ? row(null, tr("Le CV et l'offre ne sont pas dans la même langue : comparez l'offre avec la version de votre CV écrite dans sa langue.", "The CV and the job are not in the same language: compare the job with the version of your CV written in its language.")) : ""}
