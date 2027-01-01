@@ -192,7 +192,7 @@ ${sig.length ? `<p class="t-sig"><strong>${tr("Signaux publics", "Public signals
       const perso = PERSO.filter(([re]) => re.test(cv.value)).map(([, l]) => l);
       const n = (cv.value.match(/\S+/g) || []).length;
       if (top.length) {
-        score.innerHTML = `<strong class="num">${cov} %</strong> ${tr("des mots-clés de l'offre présents dans le CV", "of the job's keywords found in the CV")}`;
+        score.innerHTML = `<strong class="num">${cov} %</strong> ${tr("des mots-clés de l'offre présents dans le CV", "of the job's keywords found in the CV")} <span class="t-done" aria-hidden="true">✓</span>`;
       } else {
         score.innerHTML = `<span class="num">—</span> ${tr("Collez l'offre visée pour voir la couverture", "Paste the target job to see coverage")}`;
         score.dataset.level = "mid";
