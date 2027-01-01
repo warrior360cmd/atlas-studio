@@ -18,7 +18,7 @@
     ["hêtre", "beech"], ["bois massif", "solid wood"], ["lave-vaisselle", "dishwasher"], ["fait main", "handmade|hand-made|hand made"], ["émaillé", "glaze"]];
   const HYPE = /\b(best|perfect|amazing|premium|luxury|luxurious|exceptional|stunning|ultimate|unique|world-class|incredible)\b/gi;
   const nums = (s) => (String(s).replace(/(\d)[\s  ](?=\d{3}\b)/g, "$1").match(/\d+(?:[.,]\d+)?/g) || []).map((n) => n.replace(",", "."));
-  const units = (s) => new Set((fold(s).match(/\d\s?(cm|mm|ml|cl|kg|°c|%|m|l|g|w|v)\b/g) || []).map((u) => u.replace(/^\d\s?/, "")));
+  const units = (s) => new Set((fold(s).match(/\d\s?(cm|mm|ml|cl|kg|°c|%|m|l|g|w|v|gsm)\b/g) || []).map((u) => u.replace(/^\d\s?/, "").replace(/^gsm$/, "g")));
   function checkPair(fr, en) {
     const out = []; let pass = 0, total = 0;
     const t = (ok, text) => { total++; if (ok) pass++; out.push(row(ok, text)); };
