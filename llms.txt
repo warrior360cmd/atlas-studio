@@ -14,8 +14,8 @@
 
 ## Guides (French)
 
-- [Délai paiement facture collectivité : 30 jours, 3 mentions obligatoires](https://kaldevo.fr/guides/delai-paiement-facture-collectivite-territoriale.html): Collectivité paie sous 30 jours max ; exigez SIRET, engagement, bon de commande. Intérêts moratoires et indemnité forfaitaire en cas de retard.
-- [Écritures comptables : client en liquidation judiciaire](https://kaldevo.fr/guides/client-liquidation-judiciaire-ecritures-comptables.html): Reclasser en 416, déprécier via 491, solder au 654 et récupérer la TVA (art. 272 CGI) en lien avec la déclaration de créance (délai 2 mois BODACC).
+- [Délai paiement collectivité territoriale : 30 jours, 3 mentions](https://kaldevo.fr/guides/delai-paiement-facture-collectivite-territoriale.html): Collectivité territoriale paie sous 30 jours max ; exigez SIRET, engagement, bon de commande. Intérêts moratoires et indemnité 40 € en cas de retard.
+- [Écritures comptables client liquidation judiciaire](https://kaldevo.fr/guides/client-liquidation-judiciaire-ecritures-comptables.html): Reclasser en 416, déprécier via 491, solder au 654 et récupérer la TVA (art. 272 CGI) en lien avec la déclaration de créance (délai 2 mois BODACC).
 - [Déclarer une créance en liquidation judiciaire](https://kaldevo.fr/guides/declarer-creance-liquidation-judiciaire.html): Votre client est en liquidation judiciaire : vérifiez le BODACC, respectez le délai de deux mois et adressez votre déclaration au mandataire judiciaire.
 - [C'est quoi la prospection B2B ?](https://kaldevo.fr/guides/prospection-b2b-c-est-quoi.html): La prospection B2B : identifier, qualifier et convertir des entreprises cibles. Définition, 5 étapes, prix et offre Ciblari pour dirigeant de PME.
 - [Que faire après mise en demeure facture impayée ?](https://kaldevo.fr/guides/que-faire-apres-mise-en-demeure-facture-impayee.html): Que faire après une mise en demeure pour facture impayée ? Recours, procédure collective et déclaration de créance au mandataire judiciaire.
